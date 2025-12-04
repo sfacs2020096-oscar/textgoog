@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <title>Google 登入測試</title>
+    <!-- 載入 Firebase SDK（核心+認證） -->
+    <script src="https://www.gstatic.com/firebasejs/12.6.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/12.6.0/firebase-auth-compat.js"></script>
+</head>
+<body style="text-align: center; margin-top: 100px;">
+    <h1>Google 登入測試</h1>
+    <button id="loginBtn" style="padding: 10px 20px; font-size: 16px;">
+        用 Google 登入
+    </button>
+    <div id="userInfo" style="margin-top: 20px; font-size: 18px; display: none;"></div>
+
+    <script>
+        // 你的 Firebase 配置
+        const firebaseConfig = {
+            apiKey: "AIzaSyBPEK-135tiyyI9ONqPgTFIScFSS6mJrMg",
+            authDomain: "test-ba839.firebaseapp.com",
+            projectId: "test-ba839",
+            storageBucket: "test-ba839.firebasestorage.app",
+            messagingSenderId: "243833883850",
+            appId: "1:243833883850:web:828c94ed4471899463b833"
+        };
+        // 初始化 Firebase（兼容模式）
+        const app = firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth(app);
+
+        // 綁定按鈕點擊事件
+        document.getElementById('loginBtn').onclick = function() {
+            const provider = new firebase.auth.GoogleAuthProvider();
+            auth.signInWithPopup(provider)
+                .then((result) => {
+                    const user = result.user;
+                    document.getElementById("loginBtn").style.display = "none";
+                    document.getElementById("userInfo").style.display = "block";
+                    document.getElementById("userInfo").textContent = `登入成功！你好，${user.displayName}！`;
+                })
+                .catch((error) => {
+                    alert("登入失敗：" + error.message);
+                });
+        };
+    </script>
+</body>
+</html>
